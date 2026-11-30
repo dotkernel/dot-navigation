@@ -26,12 +26,18 @@ interface NavigationInterface
     public function setIsActiveRecursion(bool $isActiveRecursion): void;
 
     /**
-     * @return array<string, bool>
+     * Returns the cached isActive() results.
+     * The keys are spl_object_id() values. PHP can give the id of a freed page to a new page.
+     *
+     * @return array<int, bool>
      */
     public function getIsActiveCache(): array;
 
     /**
-     * @return array<string, string>
+     * Returns the cached getHref() results.
+     * The keys are spl_object_id() values. PHP can give the id of a freed page to a new page.
+     *
+     * @return array<int, string>
      */
     public function getHrefCache(): array;
 

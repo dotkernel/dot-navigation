@@ -17,6 +17,7 @@
 - `NavigationContainer::current()` and `getChildren()` return `Page`.
 - `render()` and `renderPartial()` throw `InvalidArgumentException` for an empty template name.
 - `Navigation::isAllowed()` accepts a string `roles` option as one role.
+- The active and href caches use `spl_object_id()` in place of `spl_object_hash()`, which PHP 8.6 deprecates. The keys of `getIsActiveCache()` and `getHrefCache()` are now int values.
 - Documented the value rules of `htmlAttributes()`. Its output does not change.
 - Allowed `mezzio/mezzio-template` 3.x.
 - Declared the packages that the code uses directly: `laminas/laminas-stdlib`, `mezzio/mezzio-router`, `psr/container` and `psr/http-server-handler`.

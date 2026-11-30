@@ -20,6 +20,8 @@ use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\UriInterface;
 use Psr\Http\Server\MiddlewareInterface;
 
+use function spl_object_id;
+
 class NavigationTest extends TestCase
 {
     public function testAccessors(): void
@@ -122,8 +124,10 @@ class NavigationTest extends TestCase
     {
         $navigation = $this->getNavigation();
         $this->assertSame([], $navigation->getIsActiveCache());
-        $navigation->isActive(new Page());
-        $this->assertCount(1, $navigation->getIsActiveCache());
+
+        $page = new Page();
+        $navigation->isActive($page);
+        $this->assertSame([spl_object_id($page) => false], $navigation->getIsActiveCache());
     }
 
     public function testIsActiveWillReturnFalseWithoutRouteResult(): void
@@ -184,7 +188,7 @@ class NavigationTest extends TestCase
         $navigation = $this->getNavigation();
         $navigation->setRouteResult($this->getRouteResult('list', ['page' => '1']));
 
-        // Keep both pages in variables. The active cache uses spl_object_hash(), which PHP reuses for freed objects.
+        // Keep both pages in variables. The active cache uses spl_object_id(), which PHP reuses for freed objects.
         $otherKey = $this->getRoutePage('list', ['id' => 1]);
         $sameKey  = $this->getRoutePage('list', ['page' => 1]);
         $this->assertFalse($navigation->isActive($otherKey));
@@ -283,7 +287,7 @@ class NavigationTest extends TestCase
         $page = new Page();
         $page->setOption('uri', 'page1');
         $navigation->getHref($page);
-        $this->assertCount(1, $navigation->getHrefCache());
+        $this->assertSame([spl_object_id($page) => 'page1'], $navigation->getHrefCache());
 
         $navigation->getHref($this->getRoutePage('page2'));
         $this->assertCount(2, $navigation->getHrefCache());

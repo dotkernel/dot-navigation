@@ -15,6 +15,7 @@
 | `IsAllowedFilter` is `final` | a subclass is a fatal error | wrap the filter, do not extend it |
 | `NavigationContainer::current()` and `getChildren()` return `Page`, and `current()` throws at an invalid position | a subclass that returns `NavigationContainer` is a fatal error | change the return type |
 | `areParamsEqual()` compares keys | a page that was active through a value match is not active now | set the correct `route_params` or `ignore_params` |
+| `getIsActiveCache()` and `getHrefCache()` use `spl_object_id()` keys | code that uses the old string keys from `spl_object_hash()` finds no entry | use `spl_object_id($page)` as the key |
 | `render()` and `renderPartial()` reject an empty template name | `InvalidArgumentException` | give a template name |
 | invalid page config throws package exceptions | `InvalidArgumentException` for a page key that is not an array, or for `roles` that are not a string or an array | correct the config |
 

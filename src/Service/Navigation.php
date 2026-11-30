@@ -19,7 +19,7 @@ use function array_merge;
 use function is_array;
 use function is_scalar;
 use function is_string;
-use function spl_object_hash;
+use function spl_object_id;
 use function sprintf;
 
 class Navigation implements NavigationInterface
@@ -31,9 +31,9 @@ class Navigation implements NavigationInterface
     protected ?RouteResult $routeResult = null;
     /** @var array<string, NavigationContainer> */
     protected array $containers = [];
-    /** @var array<string, bool> */
+    /** @var array<int, bool> */
     protected array $isActiveCache = [];
-    /** @var array<string, string> */
+    /** @var array<int, string> */
     protected array $hrefCache = [];
     /** @var array<string, mixed> */
     protected array $queryParams      = [];
@@ -86,7 +86,7 @@ class Navigation implements NavigationInterface
     }
 
     /**
-     * @return array<string, bool>
+     * @return array<int, bool>
      */
     public function getIsActiveCache(): array
     {
@@ -94,7 +94,7 @@ class Navigation implements NavigationInterface
     }
 
     /**
-     * @return array<string, string>
+     * @return array<int, string>
      */
     public function getHrefCache(): array
     {
@@ -153,9 +153,9 @@ class Navigation implements NavigationInterface
 
     public function isActive(Page $page): bool
     {
-        $hash = spl_object_hash($page);
-        if (isset($this->isActiveCache[$hash])) {
-            return $this->isActiveCache[$hash];
+        $id = spl_object_id($page);
+        if (isset($this->isActiveCache[$id])) {
+            return $this->isActiveCache[$id];
         }
 
         $active = false;
@@ -180,7 +180,7 @@ class Navigation implements NavigationInterface
             }
         }
 
-        $this->isActiveCache[$hash] = $active;
+        $this->isActiveCache[$id] = $active;
 
         return $active;
     }
@@ -221,9 +221,9 @@ class Navigation implements NavigationInterface
      */
     public function getHref(Page $page): string
     {
-        $hash = spl_object_hash($page);
-        if (isset($this->hrefCache[$hash])) {
-            return $this->hrefCache[$hash];
+        $id = spl_object_id($page);
+        if (isset($this->hrefCache[$id])) {
+            return $this->hrefCache[$id];
         }
 
         $href  = null;
@@ -242,7 +242,7 @@ class Navigation implements NavigationInterface
             ));
         }
 
-        $this->hrefCache[$hash] = $href;
+        $this->hrefCache[$id] = $href;
 
         return $href;
     }
