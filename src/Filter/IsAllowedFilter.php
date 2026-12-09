@@ -8,6 +8,9 @@ use Dot\Navigation\Service\NavigationInterface;
 use RecursiveFilterIterator;
 use RecursiveIterator;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 class IsAllowedFilter extends RecursiveFilterIterator
 {
     protected NavigationInterface $navigation;
@@ -23,10 +26,10 @@ class IsAllowedFilter extends RecursiveFilterIterator
         return $this->navigation->isAllowed($this->current());
     }
 
-    public function getChildren(): IsAllowedFilter
+    public function getChildren(): static
     {
         /** @var RecursiveIterator $innerIterator */
         $innerIterator = $this->getInnerIterator();
-        return new self($innerIterator->getChildren(), $this->navigation);
+        return new static($innerIterator->getChildren(), $this->navigation);
     }
 }
