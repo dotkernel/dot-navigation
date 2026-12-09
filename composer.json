@@ -29,7 +29,7 @@
         "dotkernel/dot-helpers": "^3.7.0",
         "laminas/laminas-escaper": "^2.13.0",
         "laminas/laminas-servicemanager": "^4.0",
-        "mezzio/mezzio-template": "^2.9.0",
+        "mezzio/mezzio-template": "^2.9.0 || ^3.1.0",
         "psr/http-message": "^1.0 || ^2.0",
         "psr/http-server-middleware": "^1.0.2"
     },
